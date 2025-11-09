@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>IslamQHub — Join Our Islamic YouTube Family 🌙</title>
+<style>
+:root{
+  --bg:#fbfcfb;
+  --card:#ffffff;
+  --muted:#616161;
+  --accent:#0b6b4f;
+  --gold:#d4af37;
+  --btn:#0ea57f;
+  --danger:#ff4d4d;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;font-family: "Segoe UI", Arial, sans-serif;background:linear-gradient(180deg,var(--bg),#eef6ee);color:#07221b;-webkit-font-smoothing:antialiased}
+body.dark{background:linear-gradient(180deg,#04130f,#00120f);color:#e6f5eb}
+.container{max-width:980px;margin:12px auto;padding:12px}
+
+/* header */
+.header{display:flex;align-items:center;gap:14px;justify-content:center;flex-wrap:wrap;padding:12px 8px;position:relative}
+.logo{width:130px;height:130px;border-radius:50%;box-shadow:0 22px 46px rgba(0,0,0,0.14);border:5px solid rgba(212,175,55,0.95);object-fit:cover;transform:translateY(-4px);transition:transform .4s}
+.logo:hover{transform:translateY(-8px) scale(1.02)}
+.title{font-size:22px;color:var(--gold);font-weight:900}
+.subtitle{width:100%;text-align:center;color:var(--muted);margin-top:-6px}
+
+/* controls */
+.controls{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:12px 6px}
+.btn{min-width:150px;padding:12px 14px;border-radius:12px;border:none;cursor:pointer;font-weight:700;box-shadow:0 12px 30px rgba(0,0,0,0.08);transition:transform .12s, box-shadow .12s}
+.btn:active{transform:translateY(1px)}
+.btn.primary{background:linear-gradient(180deg,#0ea57f,#0a8a62);color:#fff}
+.btn.gold{background:var(--gold);color:#07120a}
+.btn.ghost{background:transparent;border:1px solid rgba(0,0,0,0.06);color:var(--muted)}
+.btn.danger{background:var(--danger);color:#fff}
+
+/* dark adjustments */
+body.dark .subtitle{color:rgba(255,255,255,0.78)}
+body.dark .btn.ghost{border-color:rgba(255,255,255,0.06);color:#e6f5eb}
+body.dark .btn.primary{background:linear-gradient(180deg,#0b6b4f,#06523f)}
+
+/* sections */
+.section{max-height:0;overflow:hidden;opacity:0;transition:max-height .7s ease, opacity .45s; margin:0}
+.section.show{max-height:2400px;opacity:1;margin-top:16px;padding-bottom:12px}
+.card{background:var(--card);padding:14px;border-radius:12px;margin:10px 6px;box-shadow:0 12px 30px rgba(8,40,30,0.04);border:1px solid rgba(0,0,0,0.04);transition:transform .15s}
+body.dark .card{background:#081712;border:1px solid rgba(212,175,55,0.06);color:#e6f5eb}
+
+/* Arabic formatting */
+.ar{font-size:24px;line-height:1.6;font-weight:700;direction:rtl;text-align:right;margin:8px 0}
+.trans{font-size:15px;color:var(--muted);direction:rtl;text-align:right}
+body.dark .trans{color:rgba(255,255,255,0.78)}
+
+/* tasbeeh */
+.tasbeeh-wrap{display:flex;flex-direction:column;align-items:center;gap:8px}
+.count{font-size:40px;font-weight:900;color:var(--accent)}
+.t-btn{padding:12px 18px;border-radius:12px;border:none;background:linear-gradient(180deg,#0ea57f,#0a8a62);color:#fff;font-weight:800;cursor:pointer;box-shadow:0 12px 26px rgba(10,80,60,.12)}
+
+/* namaz cards animated style (Style 3) */
+.namaz-grid{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:12px}
+.namaz-card{min-width:150px;flex:1 1 140px;padding:14px;border-radius:12px;background:linear-gradient(180deg,#fff,#fbfbfb);box-shadow:0 10px 30px rgba(11,42,31,0.06);border:1px solid rgba(0,0,0,0.04);transition:transform .22s,box-shadow .22s}
+.namaz-card:hover{transform:translateY(-8px);box-shadow:0 18px 56px rgba(11,42,31,0.12)}
+.namaz-name{font-weight:900;color:var(--accent);margin-bottom:6px}
+.namaz-time{font-size:18px;font-weight:900}
+body.dark .namaz-card{background:#071a12}
+
+/* small helpers */
+.small{font-size:13px;color:var(--muted)}
+.footer{margin:18px 0;color:var(--muted);font-size:13px;text-align:center}
+
+/* fab adhan */
+.fab{position:fixed;right:16px;bottom:16px;width:64px;height:64px;border-radius:50%;background:linear-gradient(180deg,var(--gold),#b8892b);display:flex;align-items:center;justify-content:center;z-index:9999;box-shadow:0 12px 36px rgba(0,0,0,0.25);cursor:pointer;border:3px solid rgba(0,0,0,0.06)}
+
+/* back/home floating */
+.homeBtn{position:fixed;left:16px;bottom:18px;background:#0ea57f;color:#fff;padding:10px 12px;border-radius:10px;border:none;box-shadow:0 10px 30px rgba(10,80,60,0.12);cursor:pointer}
+
+/* responsive */
+@media (max-width:600px){
+  .ar{font-size:20px}
+  .controls .btn{min-width:48%}
+  .namaz-grid{gap:8px}
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- header -->
+  <div class="header" role="banner">
+    <img class="logo" src="https://raw.githubusercontent.com/hassaanwaseem0876-cloud/Logos/main/file_00000000f4a872088b0a7e6bb832cd24.png" alt="IslamQHub Logo">
+    <div>
+      <div class="title">📿 IslamQHub</div>
+      <div class="subtitle">Kalimas · Surahs · Duain · Namaz Timings · Tasbeeh</div>
+    </div>
+  </div>
+
+  <!-- controls -->
+  <div class="controls" role="navigation" aria-label="Main navigation">
+    <button class="btn primary" onclick="show('surahs')">📖 Surahs</button>
+    <button class="btn primary" onclick="show('duas')">🤲 Duas</button>
+    <button class="btn primary" onclick="show('kalimas')">📜 6 Kalimas</button>
+    <button class="btn ghost" onclick="show('tasbeeh')">🔢 Tasbeeh Counter</button>
+    <button class="btn ghost" onclick="show('namaz')">🕋 Namaz Timings</button>
+    <button class="btn gold" onclick="openYT()">🌙 Join Our Islamic YouTube Family</button>
+    <button class="btn ghost" onclick="toggleTheme()">🌓 Theme</button>
+  </div>
+
+  <!-- SURAHS -->
+  <section id="surahs" class="section" aria-hidden="true">
+    <div class="card">
+      <div class="ar">سورة الفاتحة — Surah Al-Fatiha</div>
+      <div class="trans" style="text-align:right; direction:rtl; font-size:18px;">
+بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ<br>
+الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ<br>
+الرَّحْمَٰنِ الرَّحِيمِ<br>
+مَالِكِ يَوْمِ الدِّينِ<br>
+إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ<br>
+اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ<br>
+صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="ar">سورة الإخلاص — Surah Al-Ikhlas</div>
+      <div class="trans" style="text-align:right; direction:rtl; font-size:18px;">
+قُلْ هُوَ اللَّهُ أَحَدٌ<br>
+اللَّهُ الصَّمَدُ<br>
+لَمْ يَلِدْ وَلَمْ يُولَدْ<br>
+وَلَمْ يَكُن لَهُ كُفُوًا أَحَدٌ
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="ar">سورة الفلق — Surah Al-Falaq</div>
+      <div class="trans" style="text-align:right; direction:rtl; font-size:18px;">
+قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ<br>
+مِن شَرِّ مَا خَلَقَ<br>
+وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ<br>
+وَمِن شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ<br>
+وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="ar">سورة الناس — Surah An-Naas</div>
+      <div class="trans" style="text-align:right; direction:rtl; font-size:18px;">
+قُلْ أَعُوذُ بِرَبِّ النَّاسِ<br>
+مَلِكِ النَّاسِ<br>
+إِلَٰهِ النَّاسِ<br>
+مِن شَرِّ الْوَسْوَاسِ الْخَنَّاسِ<br>
+الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ<br>
+مِنَ الْجِنَّةِ وَالنَّاسِ
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="ar">سورة الكوثر — Surah Al-Kawthar</div>
+      <div class="trans" style="text-align:right; direction:rtl; font-size:18px;">
+إِنَّا أَعْطَيْنَاكَ الْكَوْثَرَ<br>
+فَصَلِّ لِرَبِّكَ وَانْحَرْ<br>
+إِنَّ شَانِئَكَ هُوَ الْأَبْتَرُ
+      </div>
+    </div>
+  </section>
+
+  <!-- DUA -->
+  <section id="duas" class="section" aria-hidden="true">
+    <div class="card">
+      <div class="ar">10 Important Duas (Urdu Headings)</div>
+      <div class="trans" style="text-align:right;direction:rtl">
+        <b>1) رزق میں برکت:</b> اَللّٰهُمَّ اِنِّي اَسْاَلُكَ رِزْقًا طَيِّبًا وَبَرَكَةً<br><hr>
+        <b>2) سفر کی حفاظت:</b> سُبْحَانَ الَّذِي سَخَّرَ لَنَا هَذَا<br><hr>
+        <b>3) استغفار - معافی:</b> أَسْتَغْفِرُ اللّٰهَ رَبِّي مِنْ كُلِّ ذَنْبٍ<br><hr>
+        <b>4) صبح و شام اذکار:</b> أَعُوذُ بِكَلِمَاتِ اللّٰهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ<br><hr>
+        <b>5) سونے سے قبل:</b> بِاسْمِكَ اللّٰهِ اَمُوتُ وَ اَحْيَا<br><hr>
+        <b>6) کھانے سے قبل:</b> بِسْمِ اللّٰهِ<br><hr>
+        <b>7) شکرانہ بعد کھانے:</b> الْحَمْدُ لِلّٰهِ الَّذِي أَطْعَمَنَا وَسَقَانَا<br><hr>
+        <b>8) گھر سے نکلتے وقت:</b> بِسْمِ اللّٰهِ، تَوَكَّلْتُ عَلَى اللّٰهِ<br><hr>
+        <b>9) مسجد میں داخلے کی دعا:</b> بِسْمِ اللّٰهِ، السَّلَامُ عَلَيْكُمْ<br><hr>
+        <b>10) وضو کے بعد اذکار:</b> أَشْهَدُ أَنْ لَا إِلٰهَ إِلَّا اللّٰهُ
+      </div>
+    </div>
+  </section>
+
+  <!-- KALIMAS -->
+  <section id="kalimas" class="section" aria-hidden="true">
+    <div class="card">
+      <div class="ar">Full 6 Kalimas (Corrected Arabic)</div>
+
+      <div style="text-align:right;direction:rtl">
+        <b>1) Kalima Tayyibah:</b><br>
+        لَآ اِلٰهَ اِلَّا اللهُ مُحَمَّدٌ رَّسُوْلُ اللهِ
+        <hr>
+
+        <b>2) Kalima Shahadat:</b><br>
+        اَشْهَدُ اَنْ لَّا اِلٰهَ اِلَّا اللهُ وَحْدَهٗ لَا شَرِيْكَ لَهٗ وَ اَشْهَدُ اَنَّ مُحَمَّدًا عَبْدُهٗ وَرَسُوْلُهٗ
+        <hr>
+
+        <b>3) Kalima Tamjeed:</b><br>
+        سُبْحَان اللهِ وَالْحَمْدُلِلّهِ وَلا إِله إِلّااللّهُ وَاللّهُ أكْبَرُ وَلا حَوْلَ وَلاَ قُوَّةَ إِلَّا بِاللّهِ الْعَلِيِّ الْعَظِيْم
+        <hr>
+
+        <b>4) Kalima Tauheed:</b><br>
+        لَآ اِلٰهَ اِلَّا اللهُ وَحْدَهٗ لَا شَرِيْكَ لَهٗ لَهُ الْمُلْكُ وَ لَهُ الْحَمْدُ يُحْىٖ وَ يُمِيْتُ وَ هُوَحَیٌّ لَّا يَمُوْتُ اَبَدًا اَبَدًاؕ ذُو الْجَلَالِ وَالْاِكْرَامِؕ بِيَدِهِ الْخَيْرُؕ وَهُوَ عَلٰى كُلِّ شیْ ٍٔ قَدِیْرٌؕ
+        <hr>
+
+        <b>5) Kalima Astaghfar:</b><br>
+        اَسْتَغْفِرُ اللهِ رَبِّىْ مِنْ كُلِِّ ذَنْۢبٍ اَذْنَبْتُهٗ عَمَدًا اَوْ خَطَا ًٔ سِرًّا اَوْ عَلَانِيَةً وَّاَتُوْبُ اِلَيْهِ مِنَ الذَّنْۢبِ الَّذِیْٓ اَعْلَمُ وَ مِنَ الذَّنْۢبِ الَّذِىْ لَآ اَعْلَمُ اِنَّكَ اَنْتَ عَلَّامُ الْغُيُوْبِ وَ سَتَّارُ الْعُيُوْبِ و َغَفَّارُ الذُّنُوْبِ وَ لَا حَوْلَ وَلَا قُوَّةَ اِلَّا بِاللهِ الْعَلِىِِّ الْعَظِيْمِؕ
+        <hr>
+
+        <b>6) Kalima Radd-e-Kufr:</b><br>
+        اَللّٰهُمَّ اِنِّیْٓ اَعُوْذُ بِكَ مِنْ اَنْ اُشْرِكَ بِكَ شَيْئًا وَّاَنَآ اَعْلَمُ بِهٖ وَ اَسْتَغْفِرُكَ لِمَا لَآ اَعْلَمُ بِهٖ تُبْتُ عَنْهُ وَ تَبَرَّأْتُ مِنَ الْكُفْرِ وَ الشِّرْكِ وَ الْكِذْبِ وَ الْغِيْبَةِ وَ الْبِدْعَةِ وَ النَّمِيْمَةِ وَ الْفَوَاحِشِ وَ الْبُهْتَانِ وَ الْمَعَاصِىْ كُلِِّهَا وَ اَسْلَمْتُ وَ اَقُوْلُ لَآ اِلٰهَ اِلَّا اللهُ مُحَمَّدٌ رَّسُوْلُ اللهِؕ
+      </div>
+    </div>
+  </section>
+
+  <!-- TASBEEH -->
+  <section id="tasbeeh" class="section" aria-hidden="true">
+    <div class="card">
+      <div style="font-weight:900;margin-bottom:8px">🔢 Tasbeeh Counter</div>
+      <div class="tasbeeh-wrap">
+        <div class="count" id="countEl">0</div>
+        <div class="small">Tap the green button each time you recite</div>
+        <div style="display:flex;gap:12px;margin-top:10px;flex-wrap:wrap;justify-content:center">
+          <button class="t-btn" id="tapBtn">+ Count</button>
+          <button class="t-btn" id="resetBtn" style="background:#777">Reset</button>
+          <button class="t-btn" id="saveBtn" style="background:var(--gold);color:#07120a">Save</button>
+        </div>
+        <div class="small" style="margin-top:8px">Saved value in device: <span id="savedVal">0</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NAMAZ TIMINGS -->
+  <section id="namaz" class="section" aria-hidden="true">
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+        <div>
+          <div style="font-weight:900;font-size:18px">🕋 Namaz Timings — Auto Detect</div>
+          <div class="small" id="locText">Detecting location...</div>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center">
+          <input id="cityInput" placeholder="If denied, enter City (e.g., Karachi)" style="padding:8px;border-radius:8px;border:1px solid #ddd" />
+          <button class="btn ghost" id="cityBtn">Get</button>
+        </div>
+      </div>
+
+      <div id="namazGrid" class="namaz-grid" style="margin-top:12px">
+        <!-- cards injected here -->
+      </div>
+
+      <div style="margin-top:10px" class="small">Times via <a href="https://aladhan.com" target="_blank">Aladhan API</a></div>
+    </div>
+  </section>
+
+  <div class="footer">IslamQHub • Made with ❤️ • Replace Adhan & Wallpaper links before launch</div>
+</div>
+
+<!-- FAB Adhan & Home -->
+<div class="fab" id="fab" title="Play/Pause Adhan" onclick="toggleAdhan()">🔊</div>
+<button class="homeBtn" onclick="goHome()">🏠 Home</button>
+<audio id="adhanAudio" src="ADHAN_MP3_RAW_URL_HERE" preload="none"></audio>
+
+<script>
+/* --- basic show/hide --- */
+function show(id){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('show'));
+  const el = document.getElementById(id);
+  if(el) el.classList.add('show');
+  setTimeout(()=> el && el.scrollIntoView({behavior:'smooth', block:'start'}), 160);
+}
+function showSection(id){ show(id); }
+function goHome(){ document.querySelectorAll('.section').forEach(s=>s.classList.remove('show')); window.scrollTo({top:0, behavior:'smooth'}); }
+
+/* theme toggle */
+function toggleTheme(){ document.body.classList.toggle('dark'); }
+
+/* open youtube */
+function openYT(){ window.open('https://youtube.com/@islamic-shorts-sikandar?si=NhWSJw2MzOgYTuWM','_blank'); }
+
+/* tasbeeh counter */
+const countEl = document.getElementById('countEl');
+const savedEl = document.getElementById('savedVal');
+let count = parseInt(localStorage.getItem('tasbeeh_count')||'0');
+countEl.textContent = count;
+savedEl.textContent = count;
+
+document.getElementById('tapBtn').addEventListener('click', ()=> { count++; countEl.textContent = count; });
+document.getElementById('resetBtn').addEventListener('click', ()=> { count = 0; countEl.textContent = count; });
+document.getElementById('saveBtn').addEventListener('click', ()=> { localStorage.setItem('tasbeeh_count', String(count)); savedEl.textContent = count; alert('Saved ✔'); });
+
+/* adhan audio toggle */
+const adhan = document.getElementById('adhanAudio');
+const fab = document.getElementById('fab');
+function toggleAdhan(){
+  if(!adhan || !adhan.src){ alert('Adhan audio not set. Replace ADHAN_MP3_RAW_URL_HERE with a raw MP3 URL.'); return; }
+  if(adhan.paused){ adhan.play().then(()=> fab.style.boxShadow='0 20px 48px rgba(212,175,55,0.28)').catch(()=> alert('Playback blocked: user gesture required. Tap again.')); }
+  else{ adhan.pause(); fab.style.boxShadow='0 12px 36px rgba(0,0,0,0.18)'; }
+}
+document.addEventListener('visibilitychange', ()=> { if(document.hidden && adhan && !adhan.paused) adhan.pause(); });
+
+/* --- NAMAZ TIMINGS --- */
+const locText = document.getElementById('locText');
+const namazGrid = document.getElementById('namazGrid');
+const cityInput = document.getElementById('cityInput');
+const cityBtn = document.getElementById('cityBtn');
+
+function createNamazCard(name, time){
+  const div = document.createElement('div');
+  div.className = 'namaz-card';
+  div.innerHTML = `<div class="namaz-name">${name}</div><div class="namaz-time">${time}</div>`;
+  return div;
+}
+
+function showTimingsFromApi(data){
+  const t = data.data.timings || data.data;
+  namazGrid.innerHTML = '';
+  const mapping = [
+    ['Fajr', t.Fajr || t.Fajr],
+    ['Sunrise', t.Sunrise || t.Sunrise],
+    ['Dhuhr', t.Dhuhr || t.Dhuhr],
+    ['Asr', t.Asr || t.Asr],
+    ['Maghrib', t.Maghrib || t.Maghrib],
+    ['Isha', t.Isha || t.Isha]
+  ];
+  mapping.forEach(([n,tm])=> namazGrid.appendChild(createNamazCard(n, tm || '—')));
+  const meta = data.data.meta || {};
+  const loc = meta.timezone ? `Timezone: ${meta.timezone}` : '';
+  locText.textContent = loc || 'Timings loaded';
+}
+
+function fetchTimingsByCoords(lat, lon){
+  locText.textContent = `Loading timings...`;
+  const url = `https://api.aladhan.com/v1/timings?latitude=${lat}&longitude=${lon}&method=2`;
+  fetch(url).then(r=>r.json()).then(resp=>{
+    if(resp.code===200) showTimingsFromApi(resp);
+    else locText.textContent = 'Could not load timings';
+  }).catch(e=>{ locText.textContent = 'Error fetching timings'; });
+}
+
+function fetchTimingsByCity(city){
+  if(!city){ alert('Enter a city name (e.g., Karachi, Pakistan)'); return; }
+  locText.textContent = `Loading timings for ${city}...`;
+  const encoded = encodeURIComponent(city);
+  const url = `https://api.aladhan.com/v1/timingsByCity?city=${encoded}&country=&method=2`;
+  fetch(url).then(r=>r.json()).then(resp=>{
+    if(resp.code===200) showTimingsFromApi(resp);
+    else locText.textContent = 'Could not load timings for that city';
+  }).catch(e=>{ locText.textContent = 'Error fetching timings'; });
+}
+
+function initNamaz(){
+  if(!navigator.geolocation){ locText.textContent='Geolocation not supported. Enter city.'; return; }
+  navigator.geolocation.getCurrentPosition(pos=>{
+    const lat = pos.coords.latitude, lon = pos.coords.longitude;
+    fetchTimingsByCoords(lat, lon);
+  }, err=>{
+    locText.textContent = 'Location denied or unavailable — enter city below';
+  }, {timeout:9000});
+}
+
+cityBtn.addEventListener('click', ()=> fetchTimingsByCity(cityInput.value.trim()));
+
+let namazInitialized = false;
+const namazObserver = new MutationObserver(()=> {
+  const el = document.getElementById('namaz');
+  if(el && el.classList.contains('show') && !namazInitialized){ initNamaz(); namazInitialized=true; }
+});
+namazObserver.observe(document.body, {attributes:true, subtree:true, attributeFilter:['class']});
+
+/* open specific section via hash on load */
+if(location.hash){
+  const id = location.hash.replace('#','');
+  if(document.getElementById(id)) show(id);
+}
+</script>
+
+<!-- POPADS: paste your PopAds snippet here if ready -->
+<!-- <script type="text/javascript">POPADS CODE HERE</script> -->
+
+</body>
+</html>
